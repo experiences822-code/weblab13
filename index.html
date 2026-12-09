@@ -8,7 +8,7 @@
   <title>WEB.LAB — Branding Studio</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="armillary.css">
+  <link rel="stylesheet" href="armillary.css?v=2.6">
 </head>
 <body class="awakening-page cinematic-reference-page">
   <main class="cinematic-entry" aria-label="Bienvenida a WEB.LAB">
@@ -35,10 +35,17 @@
         document.body.classList.add('cinematic-leaving');
         const target = event.currentTarget.href;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { location.href = target; return; }
-        document.querySelector('.cinematic-entry').animate(
-          [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.045)', filter: 'blur(8px)' }],
-          { duration: 850, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' }
-        ).onfinish = () => location.href = target;
+        const scene = document.querySelector('.cinematic-entry');
+        try {
+          const transition = scene.animate(
+            [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.045)', filter: 'blur(8px)' }],
+            { duration: 700, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' }
+          );
+          transition.onfinish = () => { location.href = target; };
+          setTimeout(() => { if (!document.hidden && location.pathname.endsWith('/')) location.href = target; }, 1000);
+        } catch (error) {
+          location.href = target;
+        }
       };
       enter.addEventListener('click', go);
       skip.addEventListener('click', go);

@@ -74,3 +74,11 @@ La portada utiliza `assets/armillary-cinematic-entrance.webp` como escena visual
 - Después de entrar, Inicio adopta la composición de la referencia: hero panorámico, cuatro tarjetas de servicios, proceso horizontal, proyectos destacados y bloque El Estudio.
 - Se conserva la navegación hacia Servicios, Proyectos, El estudio, Proceso, Blog y Contacto.
 - Se adapta la composición a escritorio y móvil.
+
+
+## V2.6 — iPhone Safari Entry Fix
+- Refuerza la visibilidad y el área táctil del botón circular en pantallas móviles.
+- Ajusta el encuadre y las posiciones usando safe-area de iOS.
+- Añade fallback si Web Animations no está disponible.
+- Actualiza caché del service worker e incluye las imágenes de entrada y responsive.
+- Conserva la entrada armilar dorada y el enlace hacia inicio.html.

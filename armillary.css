@@ -76,3 +76,28 @@
  .cinematic-caption{bottom:2.6%;font-size:6px}
  .cinematic-skip{bottom:1.1%;font-size:7px}
 }
+
+
+/* V2.6 — iPhone Safari entry reliability and safe-area layout */
+html,body{width:100%;min-height:100%;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+.cinematic-reference-page{min-height:100vh;min-height:100svh}
+.cinematic-entry{width:100%;height:100vh;height:100svh;min-height:560px;min-height:100svh;min-height:100vh;min-height:100svh}
+.cinematic-image{background-color:#080706;background-position:center center;-webkit-transform:translateZ(0) scale(1.025)}
+.cinematic-enter{z-index:20;visibility:visible;opacity:1;pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cinematic-caption,.cinematic-skip,.cinematic-footer{z-index:15;pointer-events:auto}
+@supports (-webkit-touch-callout:none){
+  .cinematic-entry{height:100vh;height:-webkit-fill-available;height:100svh;min-height:560px}
+  .cinematic-enter{bottom:calc(11% + env(safe-area-inset-bottom))}
+  .cinematic-caption{bottom:calc(6% + env(safe-area-inset-bottom))}
+  .cinematic-skip{bottom:calc(2% + env(safe-area-inset-bottom))}
+  .cinematic-footer{bottom:calc(12px + env(safe-area-inset-bottom))}
+}
+@media(max-width:700px){
+  .cinematic-entry{height:100vh;height:100svh;min-height:560px}
+  .cinematic-image{background-position:53% center;background-size:cover}
+  .cinematic-enter{display:grid!important;visibility:visible!important;opacity:1!important;left:50%;bottom:calc(12% + env(safe-area-inset-bottom));width:104px;height:104px;transform:translateX(-50%);z-index:30}
+  .cinematic-enter:active{transform:translateX(-50%) scale(.96)}
+  .cinematic-caption{left:50%;bottom:calc(6.5% + env(safe-area-inset-bottom));width:max-content;max-width:90vw;white-space:normal;text-align:center;line-height:1.5}
+  .cinematic-skip{right:50%;bottom:calc(2% + env(safe-area-inset-bottom));transform:translateX(50%);white-space:nowrap}
+  .cinematic-footer{left:15px;right:15px;bottom:calc(10px + env(safe-area-inset-bottom))}
+}

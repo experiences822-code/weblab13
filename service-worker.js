@@ -1,4 +1,4 @@
-const CACHE_NAME = 'weblab-v2-4-reference-home';
+const CACHE_NAME = 'weblab-v2-6-ios-entry';
 const APP_SHELL = [
   './', './index.html', './inicio.html', './servicios.html', './proyectos.html',
   './estudio.html', './blog.html', './contacto.html', './styles.css', './script.js',
@@ -6,7 +6,7 @@ const APP_SHELL = [
   './assets/digital-world-background.jpg', './assets/digital-world-orb.png',
   './assets/web-lab-home-concept.png', './assets/web-lab-digital-world-concept.png',
   './assets/web-lab-reference.jpg', './assets/visual-reference-homepage.png',
-  './assets/icon-192.png', './assets/icon-512.png', './assets/apple-touch-icon.png'
+  './assets/icon-192.png', './assets/icon-512.png', './assets/apple-touch-icon.png', './assets/armillary-cinematic-entrance.webp', './assets/hero-universo-armilar.webp', './assets/hero-universo-armilar-mobile.webp', './assets/identidad-visual-stilllife.webp', './assets/diseno-digital-studio.webp', './assets/estudio-cinematografico.webp'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
