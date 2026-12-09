@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080706">
+  <meta name="description" content="WEB.LAB Branding Studio — El universo de tus ideas comienza aquí.">
+  <title>WEB.LAB — Branding Studio</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="armillary.css">
+</head>
+<body class="awakening-page cinematic-reference-page">
+  <main class="cinematic-entry" aria-label="Bienvenida a WEB.LAB">
+    <div class="cinematic-image" role="img" aria-label="Esfera armilar dorada con el logotipo WEB.LAB en un universo cinematográfico oscuro"></div>
+    <div class="cinematic-vignette" aria-hidden="true"></div>
+    <div class="cinematic-grain" aria-hidden="true"></div>
+    <div class="cinematic-orbit cinematic-orbit-one" aria-hidden="true"></div>
+    <div class="cinematic-orbit cinematic-orbit-two" aria-hidden="true"></div>
+    <div class="cinematic-orbit cinematic-orbit-three" aria-hidden="true"></div>
+    <div class="cinematic-sparks" aria-hidden="true"></div>
+    <a class="enter-studio cinematic-enter" href="inicio.html" aria-label="Entrar al estudio WEB.LAB">
+      <span class="enter-core"><small>ENTRAR</small><strong>AL ESTUDIO</strong><i aria-hidden="true">↗</i></span>
+    </a>
+    <span class="cinematic-caption">EL UNIVERSO DE TUS IDEAS COMIENZA AQUÍ</span>
+    <a class="skip-intro cinematic-skip" href="inicio.html">OMITIR INTRODUCCIÓN <span>→</span></a>
+    <div class="scene-footer cinematic-footer"><span>WEB.LAB®</span><span>BRANDING STUDIO</span><span>EST. 2026</span></div>
+  </main>
+  <script>
+    (() => {
+      const enter = document.querySelector('.cinematic-enter');
+      const skip = document.querySelector('.cinematic-skip');
+      const go = (event) => {
+        event.preventDefault();
+        document.body.classList.add('cinematic-leaving');
+        const target = event.currentTarget.href;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { location.href = target; return; }
+        document.querySelector('.cinematic-entry').animate(
+          [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.045)', filter: 'blur(8px)' }],
+          { duration: 850, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' }
+        ).onfinish = () => location.href = target;
+      };
+      enter.addEventListener('click', go);
+      skip.addEventListener('click', go);
+    })();
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
